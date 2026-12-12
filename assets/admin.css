@@ -1,12 +1,12 @@
 :root {
   --bg: #05070d;
-  --panel: rgba(13, 20, 35, 0.74);
+  --panel: rgba(14, 27, 52, 0.84);
   --panel-strong: rgba(18, 27, 45, 0.9);
   --line: rgba(226, 232, 240, 0.14);
   --text: #f8fafc;
   --muted: #aebbd5;
-  --soft: #7f8daa;
-  --cyan: #67e8f9;
+  --soft: #aabbd9;
+  --cyan: #9cdcff;
   --mint: #7dd3c7;
   --blue: #8fb4ff;
   --danger: #fda4af;
@@ -24,22 +24,8 @@ body {
   font-family: Inter, "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
   color: var(--text);
   background:
-    radial-gradient(circle at 28% 22%, rgba(103, 232, 249, 0.18), transparent 24rem),
-    radial-gradient(circle at 78% 10%, rgba(143, 180, 255, 0.16), transparent 22rem),
-    linear-gradient(180deg, rgba(5, 7, 13, 0.5), #05070d 52%),
-    url("earth-starry-panorama.png") center 54% / cover fixed no-repeat;
-}
-
-body::before {
-  position: fixed;
-  inset: 0;
-  content: "";
-  pointer-events: none;
-  background:
-    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 78%, transparent 100%);
+    linear-gradient(#050d2377, #050c1eed 94%) fixed,
+    var(--bg) url("orbit.png") center / cover fixed no-repeat;
 }
 
 button,
@@ -55,7 +41,7 @@ button { cursor: pointer; }
 
 .admin-hero {
   max-width: 760px;
-  padding: clamp(36px, 7vw, 84px) 0 clamp(24px, 4vw, 42px);
+  padding: 10px 0 clamp(24px, 4vw, 42px);
 }
 
 .admin-back {
@@ -88,7 +74,7 @@ p { margin-top: 0; }
 
 h1 {
   margin-bottom: 18px;
-  font-size: clamp(48px, 7vw, 86px);
+  font-size: clamp(36px, 4.6vw, 60px);
   line-height: 1;
   letter-spacing: 0;
 }
@@ -103,7 +89,7 @@ h1 {
 .admin-card,
 .metric-card {
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 22px;
   background:
     linear-gradient(145deg, rgba(248, 250, 252, 0.1), transparent 34%),
     var(--panel);
@@ -127,7 +113,7 @@ h1 {
 .card-heading h2,
 .dashboard-topline h2 {
   margin: 0;
-  font-size: clamp(28px, 4vw, 42px);
+  font-size: clamp(24px, 2.7vw, 34px);
   line-height: 1.08;
 }
 

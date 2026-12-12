@@ -482,6 +482,7 @@ function sendAnalyticsEvent(payload) {
 }
 
 function initAnalytics() {
+  if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) return;
   sendAnalyticsEvent({ type: "pageview" });
 
   document.addEventListener("click", (event) => {
@@ -707,6 +708,9 @@ function formatRecentUpdateDate(value) {
 
 function localizeRecentUpdateTitle(value) {
   const titles = {
+    "Remove Xiaohongshu contact card": "移除联系页的小红书入口",
+    "Add AI price map project": "项目库新增「AI 价格地图」",
+    "Add Xiaoka learning project": "项目库新增「上岸小卡」",
     "Load real recent updates and fix light contrast": "加载真实更新记录并优化浅色模式对比度",
     "Clarify project preview link": "明确项目预览跳转入口",
     "Streamline homepage and glass materials": "精简首页结构并统一玻璃材质",
@@ -750,14 +754,14 @@ async function loadArticleUpdateFallback() {
   const articles = await response.json();
   if (!Array.isArray(articles) || !articles.length) throw new Error("No article updates available");
 
-  return [...articles]
+  return articles.filter((article) => article.slug && article.status !== "draft")
     .sort((left, right) => new Date(right.date) - new Date(left.date))
     .slice(0, 3)
     .map((article) => ({
       date: article.date,
       title: article.title || "新文章发布",
       summary: article.excerpt || "已发布新的文章内容。",
-      url: `articles/${article.slug}.html`
+      url: `articles/post.html?slug=${encodeURIComponent(article.slug)}`
     }));
 }
 
@@ -894,10 +898,13 @@ function initSystemIcons() {
     element.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 14.4A8.5 8.5 0 0 1 9.6 3.8 8.5 8.5 0 1 0 20.2 14.4Z"/></svg>';
   });
 
-  replace("#project-finder .project-icon", ["book", "book", "image", "bot", "headphones", "file", "link", "folder", "image", "file"]);
+  document.querySelectorAll("[data-icon]").forEach((link) => {
+    link.insertAdjacentHTML("afterbegin", toSvg(link.dataset.icon));
+  });
+  replace("#project-finder .project-icon", ["folder", "book", "image", "bot", "map", "file", "headphones", "palette", "link", "book", "calendar", "file", "language", "trophy", "sliders"]);
   replace("#tool-finder .project-icon", ["calendar", "trophy", "map", "image", "folder", "file", "map", "map", "bot", "brain", "newspaper", "book", "smartphone", "link", "sliders", "palette"]);
   replace(".practice-folder-icon", ["file", "code", "language", "book"]);
-  replace(".knowledge-card .card-icon", ["book", "file", "newspaper", "book", "brain", "code", "book", "file", "smartphone", "folder"]);
+  replace(".knowledge-card .card-icon", ["folder", "book", "file", "newspaper", "book", "brain", "code", "book", "file", "smartphone", "folder"]);
 }
 
 initSystemIcons();
@@ -964,11 +971,11 @@ function initCommandPalette() {
   palette.hidden = true;
   palette.innerHTML = [
     '<div class="command-palette-backdrop" data-command-close></div>',
-    '<section class="command-palette-dialog" role="dialog" aria-modal="true" aria-labelledby="command-palette-title">',
+    '<section class="command-palette-dialog" role="dialog" aria-modal="true" aria-label="全站搜索">',
     '  <div class="command-searchbar">',
     '    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.2 4.2"></path></svg>',
     '    <input type="search" autocomplete="off" placeholder="\u641c\u7d22\u6587\u7ae0\u3001\u9879\u76ee\u3001\u7b14\u8bb0\u3001\u5de5\u5177\u2026" aria-label="\u5168\u7ad9\u641c\u7d22" data-command-input />',
-    '    <kbd>Esc</kbd>',
+    '    <button type="button" data-command-close aria-label="关闭搜索">Esc</button>',
     '  </div>',
     '  <div class="command-results" data-command-results aria-live="polite"></div>',
     '  <footer class="command-palette-footer"><span><kbd>&#8593;&#8595;</kbd> \u9009\u62e9</span><span><kbd>&#8629;</kbd> \u6253\u5f00</span><span>\u5168\u7ad9\u641c\u7d22</span></footer>',
@@ -1046,11 +1053,11 @@ function initCommandPalette() {
     ]);
 
     if (articles.status === "fulfilled" && Array.isArray(articles.value)) {
-      collected.push(...articles.value.map((article) => toItem({
+      collected.push(...articles.value.filter((article) => article.slug && article.status !== "draft").map((article) => toItem({
         title: article.title,
         description: article.excerpt,
         type: "\u6587\u7ae0",
-        url: `articles/${article.slug}.html`,
+        url: `articles/post.html?slug=${encodeURIComponent(article.slug)}`,
         keywords: [article.category, ...(article.tags || [])].join(" ")
       })).filter(Boolean));
     }
@@ -1175,7 +1182,12 @@ function initCommandPalette() {
   };
 
   trigger.addEventListener("click", open);
-  palette.querySelector("[data-command-close]").addEventListener("click", close);
+  const heroSearch = document.querySelector(".hero-search");
+  if (heroSearch) {
+    heroSearch.querySelector("kbd").textContent = shortcut;
+    heroSearch.addEventListener("click", open);
+  }
+  palette.querySelectorAll("[data-command-close]").forEach((button) => button.addEventListener("click", close));
   input.addEventListener("input", () => {
     selectedIndex = 0;
     render();
@@ -1192,13 +1204,24 @@ function initCommandPalette() {
     if (event.key === "Escape") {
       event.preventDefault();
       close();
+    } else if (event.key === "Tab") {
+      const stops = [...palette.querySelectorAll("input, button")];
+      if (event.shiftKey && document.activeElement === stops[0]) {
+        event.preventDefault();
+        stops.at(-1).focus();
+      } else if (!event.shiftKey && document.activeElement === stops.at(-1)) {
+        event.preventDefault();
+        stops[0].focus();
+      }
     } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
       const count = resultsRoot.querySelectorAll(".command-result").length;
       if (!count) return;
       selectedIndex = (selectedIndex + (event.key === "ArrowDown" ? 1 : -1) + count) % count;
+      input.focus();
       render();
-    } else if (event.key === "Enter") {
+      resultsRoot.querySelector(".is-active")?.scrollIntoView({ block: "nearest" });
+    } else if (event.key === "Enter" && event.target === input && !event.isComposing) {
       const matches = rankItems(input.value);
       openItem(matches[selectedIndex]);
     }
@@ -1207,8 +1230,64 @@ function initCommandPalette() {
 
 initCommandPalette();
 
+function initNavigation() {
+  const header = document.querySelector(".site-header");
+  const nav = header.querySelector(".site-nav");
+  nav.id = "site-nav";
+  const menu = document.createElement("button");
+  menu.type = "button";
+  menu.className = "menu-toggle";
+  menu.setAttribute("aria-label", "主导航菜单");
+  menu.setAttribute("aria-controls", nav.id);
+  menu.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>';
+  header.append(menu);
+  const setOpen = (open) => {
+    menu.setAttribute("aria-expanded", String(open));
+    header.classList.toggle("menu-open", open);
+  };
+  setOpen(false);
+  menu.addEventListener("click", () => {
+    const open = !header.classList.contains("menu-open");
+    setOpen(open);
+    if (open) nav.querySelector("a").focus();
+  });
+  document.addEventListener("click", (event) => {
+    if (!menu.contains(event.target)) setOpen(false);
+  });
+  document.addEventListener("focusin", (event) => {
+    if (!header.contains(event.target)) setOpen(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && header.classList.contains("menu-open")) {
+      setOpen(false);
+      menu.focus();
+    }
+  });
+  const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 32);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+}
+
+initNavigation();
+
 function initHomeTimeScene() {
   if (!document.body.classList.contains("home-page")) return;
+
+  const toggle = document.querySelector(".scene-toggle");
+  const setWallpaper = (classic) => {
+    document.body.classList.toggle("classic-earth", classic);
+    toggle?.setAttribute("aria-pressed", String(classic));
+  };
+  try {
+    setWallpaper(localStorage.getItem("blog-wallpaper") === "classic");
+  } catch { setWallpaper(false); }
+  toggle?.addEventListener("click", () => {
+    const classic = !document.body.classList.contains("classic-earth");
+    setWallpaper(classic);
+    try {
+      localStorage.setItem("blog-wallpaper", classic ? "classic" : "orbit");
+    } catch { /* The selection still works in this tab. */ }
+  });
 
   const updateScene = () => {
     const hour = new Date().getHours();
@@ -1233,6 +1312,7 @@ function initPageTransitions() {
   veil.className = "page-transition-veil";
   veil.setAttribute("aria-hidden", "true");
   document.body.append(veil);
+  window.addEventListener("pageshow", () => veil.classList.remove("is-active"));
 
   document.addEventListener("click", (event) => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

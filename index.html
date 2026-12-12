@@ -8,6 +8,7 @@
       content="止鹜个人博客：阅读、学习、创作、资源整理的个人数字工作台。"
     />
     <title>止鹜个人博客</title>
+    <link rel="preload" href="assets/orbit.png" as="image" fetchpriority="high" />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=1" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,7 +16,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/styles.css?v=20260726-nav-utilities" />
+    <link rel="stylesheet" href="assets/styles.css?v=20261212" />
+    <link rel="stylesheet" href="assets/orbit.css?v=20261212" />
   </head>
   <body class="home-page">
     <canvas id="starfield" aria-hidden="true"></canvas>
@@ -43,56 +45,49 @@
       </header>
 
       <main>
-        <section class="hero-wallpaper" aria-label="地球晨曦宇宙全景"></section>
-
-        <section class="hero intro-hero">
-          <div class="hero-content reveal">
+        <section class="intro-hero" aria-labelledby="home-title">
+          <div class="hero-content">
             <p class="eyebrow">Personal Digital Garden</p>
-            <h1>止鹜个人博客</h1>
+            <h1 id="home-title">止鹜个人博客</h1>
             <p class="subtitle">我的阅读、学习、创作与工具实验室。</p>
-            <div class="hero-actions" aria-label="核心入口">
-              <a class="button button-primary" href="articles/">读文章</a>
-              <a class="button button-ghost" href="projects/">看项目</a>
-              <a class="button button-ghost" href="knowledge/">进知识库</a>
-            </div>
-            <div class="hero-entry-grid" aria-label="站点核心入口">
-              <a href="articles/">
-                <span>Articles</span>
-                <strong>读文章</strong>
-                <small>建站记录、学习复盘、项目思考和长期写作。</small>
-              </a>
-              <a href="projects/">
-                <span>Projects</span>
-                <strong>看项目</strong>
-                <small>工具、资料库、实验应用和正在运行的服务入口。</small>
-              </a>
-              <a href="knowledge/">
-                <span>Knowledge</span>
-                <strong>进知识库</strong>
-                <small>AI、编程、公考、写作与个人笔记的地图。</small>
-              </a>
-            </div>
+            <button type="button" class="hero-search" aria-label="打开全站搜索" aria-haspopup="dialog">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+              <span>搜索文章、项目、笔记、工具…</span>
+              <kbd>Ctrl K</kbd>
+            </button>
           </div>
-
+          <nav class="hero-entry-grid" aria-label="站点核心入口">
+            <a href="articles/">
+              <img src="assets/reading.svg" alt="" width="68" height="68" />
+              <span><strong>读文章</strong><small>建站记录、学习复盘与随笔</small></span>
+            </a>
+            <a href="projects/">
+              <img src="assets/modules.svg" alt="" width="68" height="68" />
+              <span><strong>看项目</strong><small>个人作品、工具与实验应用</small></span>
+            </a>
+            <a href="knowledge/">
+              <img src="assets/crystal.svg" alt="" width="68" height="68" />
+              <span><strong>进知识库</strong><small>阅读摘录、学习与个人笔记</small></span>
+            </a>
+          </nav>
+          <a class="explore" href="#station">向下探索<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+          <button class="scene-toggle" type="button" aria-label="使用经典地球壁纸" aria-pressed="false" title="切换壁纸">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="4"/><circle cx="9" cy="10" r="2"/><path d="m5 19 4-4 2 2 5-6 5 6"/></svg>
+          </button>
         </section>
 
-        <section class="station-section" aria-labelledby="station-title">
-          <div class="station-heading reveal">
-            <div>
-              <p class="eyebrow">Orbital Station</p>
-              <h2 id="station-title">&#20010;&#20154;&#31354;&#38388;&#31449;</h2>
-              <p>&#25226;&#38405;&#35835;&#12289;&#39033;&#30446;&#12289;&#23398;&#20064;&#19982;&#24037;&#20855;&#36865;&#20837;&#19981;&#21516;&#33329;&#23460;&#12290;</p>
-            </div>
-            <a class="station-journey-link" href="journey/">&#36827;&#20837;&#20154;&#29983;&#26102;&#38388;&#30005;&#24433; <span aria-hidden="true">&#8594;</span></a>
-          </div>
-          <div class="station-dock reveal" aria-label="&#20010;&#20154;&#31354;&#38388;&#31449;&#33329;&#23460;">
-            <span class="station-orbit station-orbit-one" aria-hidden="true"></span>
-            <span class="station-orbit station-orbit-two" aria-hidden="true"></span>
-            <span class="station-core" aria-hidden="true"><i></i><b></b><em>CORE<br>ONLINE</em></span>
-            <a class="station-port station-port-articles" href="articles/"><small>ARCHIVE 01</small><strong>&#38405;&#35835;&#33329;</strong><span>Articles</span></a>
-            <a class="station-port station-port-projects" href="projects/"><small>MODULE 02</small><strong>&#39033;&#30446;&#33329;</strong><span>Projects</span></a>
-            <a class="station-port station-port-study" href="practice/"><small>LAB 03</small><strong>&#23398;&#20064;&#33329;</strong><span>Practice</span></a>
-            <a class="station-port station-port-tools" href="tools/"><small>UTILITY 04</small><strong>&#24037;&#20855;&#33329;</strong><span>Tools</span></a>
+        <section class="station-section reveal" id="station" aria-labelledby="station-title">
+          <img class="station-image" src="assets/station.png" loading="lazy" alt="" />
+          <div class="station-heading">
+            <p class="eyebrow">Orbital Station</p>
+            <h2 id="station-title">个人空间站</h2>
+            <nav class="station-dock" aria-label="个人空间站舱室">
+              <a href="articles/" data-icon="book">阅读舱</a>
+              <a href="projects/" data-icon="folder">项目舱</a>
+              <a href="practice/" data-icon="language">学习舱</a>
+              <a href="tools/" data-icon="sliders">工具舱</a>
+            </nav>
+            <a class="station-journey-link" href="journey/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8v8l6-4Z"/></svg>人生时间电影</a>
           </div>
         </section>
 
@@ -139,6 +134,6 @@
         <span>GitHub Pages · Personal Digital Garden</span>
       </footer>
     </div>
-    <script src="assets/main.js?v=20260725-station-journey"></script>
+    <script src="assets/main.js?v=20261212"></script>
   </body>
 </html>

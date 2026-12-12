@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+  <defs>
+    <linearGradient id="a" x1=".3" x2=".7" y2="1"><stop stop-color="#fcf6ff"/><stop offset=".5" stop-color="#c9acff"/><stop offset="1" stop-color="#9789ff"/></linearGradient>
+    <linearGradient id="b" x2="1" y2="1"><stop stop-color="#d4b8ff"/><stop offset=".6" stop-color="#9264f7"/><stop offset="1" stop-color="#7548df"/></linearGradient>
+    <linearGradient id="c" x2=".9" y2=".7"><stop stop-color="#5225d4"/><stop offset=".65" stop-color="#7952ec"/><stop offset="1" stop-color="#b594ff"/></linearGradient>
+    <g id="block" stroke-width="1" stroke-linejoin="round">
+      <path d="M0 8 16 0 32 8 16 17Z" fill="url(#a)" stroke="#f0e5ff"/>
+      <path d="M0 8 16 17V35L0 26Z" fill="url(#b)" stroke="#dbcaff"/>
+      <path d="M16 17 32 8V26L16 35Z" fill="url(#c)" stroke="#b3a5ff"/>
+      <path d="M2 9 16 17 30 10M16 17V33" stroke="white" opacity=".72"/>
+    </g>
+  </defs>
+  <use href="#block" x="4" y="29"/><use href="#block" x="43" y="29"/><use href="#block" x="23.5" y="40"/>
+  <use href="#block" x="23.5" y="5"/>
+</svg>
