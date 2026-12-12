@@ -1206,27 +1206,6 @@ initLiquidControls();
 function initHomeTimeScene() {
   if (!document.body.classList.contains("home-page")) return;
 
-  const toggle = document.querySelector(".scene-toggle");
-  const setWallpaper = (classic) => {
-    document.body.classList.toggle("classic-earth", classic);
-    toggle?.setAttribute("aria-pressed", String(classic));
-    const label = classic ? "切换到土星壁纸" : "切换到地球壁纸";
-    toggle?.setAttribute("aria-label", label);
-    toggle?.setAttribute("title", label);
-    const number = toggle?.querySelector("[data-wallpaper-label]");
-    if (number) number.textContent = classic ? "02 / 02" : "01 / 02";
-  };
-  try {
-    setWallpaper(localStorage.getItem("blog-wallpaper") === "classic");
-  } catch { setWallpaper(false); }
-  toggle?.addEventListener("click", () => {
-    const classic = !document.body.classList.contains("classic-earth");
-    setWallpaper(classic);
-    try {
-      localStorage.setItem("blog-wallpaper", classic ? "classic" : "orbit");
-    } catch { /* The selection still works in this tab. */ }
-  });
-
   const updateScene = () => {
     const hour = new Date().getHours();
     const scene = hour >= 5 && hour < 9

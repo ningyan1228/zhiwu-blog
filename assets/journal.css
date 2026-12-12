@@ -60,7 +60,7 @@ main { flex: 1; padding-top: 135px }
 .brand { display:flex; align-items:center; gap:10px; font-size:18px; font-weight:650; margin-right:auto }
 .planet-logo { width:36px; height:36px; color:var(--cyan); stroke-width:1.65 }
 
-.site-nav, .command-trigger, .theme-toggle, .menu-toggle, .finder-toolbar, .scene-toggle, .profile-link, .article-back {
+.site-nav, .command-trigger, .theme-toggle, .menu-toggle, .finder-toolbar, .profile-link, .article-back {
   display:flex; align-items:center; justify-content:center; height:44px; border-radius:40px;
   border:1px solid var(--line); box-shadow:var(--lens); background:linear-gradient(135deg, #fff1, #fff0 62%), var(--chip);
   backdrop-filter: blur(11px) saturate(135%); -webkit-backdrop-filter:blur(11px) saturate(135%);
@@ -87,7 +87,7 @@ main { flex: 1; padding-top: 135px }
 }
 .light-theme :is(.finder-toolbar, .site-header.is-scrolled .site-nav)::before, .light-theme:not(.home-page) .site-nav::before { background: white }
 .site-nav:not([style]) [aria-current], .finder-toolbar:not([style]) .is-active { background:var(--chip); border-radius:30px }
-:is(.command-trigger,.theme-toggle,.menu-toggle,.scene-toggle,.profile-link,.article-back):hover { background-color:var(--shine) }
+:is(.command-trigger,.theme-toggle,.menu-toggle,.profile-link,.article-back):hover { background-color:var(--shine) }
 button:active, .hero-actions a:active { transform:scale(.96) }
 .hero-actions a { position:relative; overflow:hidden }
 .hero-actions a::after {
@@ -129,31 +129,9 @@ button:active, .hero-actions a:active { transform:scale(.96) }
   background: linear-gradient(180deg,#010204 48px,transparent 110px,transparent 68%,#090a0d 100%),
     linear-gradient(90deg,#010204 calc(50% - 880px),transparent calc(50% - 810px),transparent calc(50% + 810px),#010204 calc(50% + 880px));
 }
-.earth-frame, .classic-earth .planet-frame { display:none }
-/* Earth occupies the lower 449 pixels of the 1672 × 941 sky. */
-.classic-earth .earth-frame {
-  display:block; position:absolute; aspect-ratio:1672/941;
-  width:max(100%,calc(var(--height) * 1672 / 941));
-  left:min(0px,calc((100% - var(--height) * 1672 / 941) / 2));
-  top:min(0px,calc((var(--height) - 100vw * 941 / 1672) / 2));
-}
-.classic-earth .planet-stage::before { background:#010204 url("orbit.png") center / cover }
-.classic-earth .planet-stage::after {
-  background:linear-gradient(90deg,#00091bd9,transparent 82%),linear-gradient(transparent 65%,#090a0d);
-}
-.earth-surface, .earth-control { position:absolute; left:0; bottom:0; width:100%; height:calc(449 / 941 * 100%) }
-.earth-surface { z-index:-1; opacity:0; transition:opacity .6s ease }
-.earth-surface.is-ready { opacity:1 }
-.earth-control {
-  z-index:1; pointer-events:auto; cursor:grab; user-select:none; touch-action:pan-y pinch-zoom;
-  clip-path:ellipse(143% 530% at 48% 530%);
-}
-.earth-control:active { transform:none; cursor:grabbing }
-.earth-control:focus-visible { background:linear-gradient(transparent 5%,#9acdff24 40%,transparent 70%) }
 
 .intro-hero { min-height:var(--height); position:relative; display:flex; align-items:center; padding-top:56px; color:#f6f6f8 }
 .hero-content { width:50%; z-index:2 }
-.scene-toggle { z-index:2 }
 .hero-content .eyebrow { display:flex; align-items:center; gap:14px; font-size:12px; letter-spacing:.24em; color:#ead3b7 }
 .hero-content .eyebrow::before { content:"";width:34px; height:1px;background:currentColor }
 .hero-content h1 { font-size:clamp(52px,5.3vw,86px); letter-spacing:-.04em; font-weight:650; line-height:1.22; margin-block:22px }
@@ -164,10 +142,7 @@ button:active, .hero-actions a:active { transform:scale(.96) }
 .read-link { background:linear-gradient(#fff9ee,#ead6bb); color:#1f1811;box-shadow:inset 0 1px 0 #fff,0 5px 21px #e1b5821c }
 .read-link svg { width:18px; transition:transform .3s }
 .read-link:hover svg, .more:hover svg { transform:translateX(3px) }
-.profile-link,.scene-toggle { border-color:#fff3; background-color:#fff1; --shine:#ffffff35 }
-.scene-toggle { position:absolute; right:0; bottom:6%; gap:10px; padding:0 10px; font:12px/1.4 Inter, sans-serif; font-variant-numeric:tabular-nums; height:36px; color:#e1e1e5 }
-.scene-toggle svg { width:15px; height:15px }
-.scene-toggle svg:first-child { transform:rotate(180deg) }
+.profile-link { border-color:#fff3; background-color:#fff1; --shine:#ffffff35 }
 .journal-columns {
   display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); margin-top: clamp(28px,3vw,52px); gap:clamp(42px,6vw,94px);
 }
@@ -481,9 +456,6 @@ kbd, .command-searchbar button {
   .site-header button svg { width:18px; height:18px }
   .planet-frame { width:auto; height:320px; left:calc(50% - 150px - 160px * 1961 / 802); top:42px }
   .planet-stage::after { background:linear-gradient(180deg,#020308aa,transparent 24%,transparent 42%,#090a0d 59%) }
-  .classic-earth .earth-frame { top:0; left:calc(50% - 210px * 1672 / 941); height:420px; width:auto }
-  .classic-earth .planet-stage::before { background:#010204 url("orbit.png") center top/auto 420px no-repeat }
-  .classic-earth .planet-stage::after { background:linear-gradient(transparent 25%,#090a0d 59%) }
   .intro-hero { align-items:end; padding:0 0 34px }
   .hero-content { width:100%; text-align:center }
   .hero-content .eyebrow { justify-content:center; font-size:10px; gap:10px }
@@ -492,7 +464,6 @@ kbd, .command-searchbar button {
   .subtitle { font-size:15px }
   .hero-actions { margin-top:23px; justify-content:center }
   .hero-actions a { height:44px; padding-inline:22px; font-size:14px }
-  .scene-toggle { top:294px; bottom:auto; font-size:10px; gap:4px; padding-inline:6px; height:32px }
   .journal-columns { grid-template-columns:minmax(0,1fr); margin-top:22px }
   .story, .featured a { padding-block:17px }
   .recent-section { margin-top:36px }
