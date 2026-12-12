@@ -29,8 +29,7 @@ function initTheme() {
     savedTheme = null;
   }
 
-  const systemPrefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
-  setTheme(savedTheme || (systemPrefersLight ? "light" : "dark"));
+  setTheme(savedTheme || "dark");
 }
 
 function resizeCanvas() {
@@ -41,10 +40,6 @@ function resizeCanvas() {
   canvas.height = Math.floor(height * ratio);
   fxCanvas.width = Math.floor(width * ratio);
   fxCanvas.height = Math.floor(height * ratio);
-  canvas.style.width = `${width}px`;
-  canvas.style.height = `${height}px`;
-  fxCanvas.style.width = `${width}px`;
-  fxCanvas.style.height = `${height}px`;
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
   fxCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
@@ -59,6 +54,7 @@ function resizeCanvas() {
 }
 
 function drawStars() {
+  if (getComputedStyle(canvas).display === "none") return;
   ctx.clearRect(0, 0, width, height);
 
   for (const star of stars) {
@@ -678,6 +674,7 @@ async function initProjectStars() {
     return;
   }
 
+  renderFeatured(stars);
   renderProjectStars(stars, "本地星图");
 
   try {
@@ -747,7 +744,7 @@ function renderRecentUpdates(root, updates) {
   root.replaceChildren(...updates.slice(0, 3).map(createRecentUpdateCard));
 }
 
-async function loadArticleUpdateFallback() {
+async function loadLatestArticles() {
   const response = await fetch("articles.json", { cache: "no-store" });
   if (!response.ok) throw new Error("Article index request failed");
 
@@ -760,6 +757,8 @@ async function loadArticleUpdateFallback() {
     .map((article) => ({
       date: article.date,
       title: article.title || "新文章发布",
+      category: article.category || "随笔",
+      readTime: article.readTime,
       summary: article.excerpt || "已发布新的文章内容。",
       url: `articles/post.html?slug=${encodeURIComponent(article.slug)}`
     }));
@@ -787,7 +786,7 @@ async function initRecentUpdates() {
     })));
   } catch {
     try {
-      renderRecentUpdates(root, await loadArticleUpdateFallback());
+      renderRecentUpdates(root, await latestArticles);
     } catch {
       root.innerHTML = '<div class="glass-card recent-card"><span class="recent-date">暂无更新</span><h3>更新记录暂不可用</h3><p>请稍后刷新页面重试。</p></div>';
     }
@@ -914,8 +913,12 @@ drawStars();
 revealOnScroll();
 initAccountDialog();
 initLockedLinks();
-initFireflies();
-initMeteors();
+const latestArticles = document.querySelector("[data-home-articles]") ? loadLatestArticles() : null;
+if (latestArticles) {
+  latestArticles.then(renderStories).catch(() => { /* Keep the link to the article index. */ });
+  initFireflies();
+  initMeteors();
+}
 initSiteStatus();
 initProjectStars();
 initRecentUpdates();
@@ -1105,6 +1108,12 @@ function initCommandPalette() {
       window.open(item.url, "_blank", "noopener,noreferrer");
       return;
     }
+    close();
+    if (new URL(item.url).hash === "#project-constellation" && document.querySelector(".project-modes")) {
+      document.querySelector('[aria-controls="constellation"]').click();
+      document.getElementById("project-constellation").scrollIntoView();
+      return;
+    }
     window.location.assign(item.url);
   };
 
@@ -1268,7 +1277,115 @@ function initNavigation() {
   window.addEventListener("scroll", onScroll, { passive: true });
 }
 
+function renderStories(articles) {
+  const list = document.querySelector("[data-home-articles]");
+  if (!list || !articles.length) return;
+  list.replaceChildren(...articles.slice(0, 2).map((article) => {
+    const link = document.createElement("a");
+    link.className = "story";
+    link.href = article.url;
+    const meta = document.createElement("div");
+    const date = document.createElement("time");
+    date.dateTime = article.date;
+    date.textContent = formatRecentUpdateDate(article.date);
+    const tag = document.createElement("span");
+    tag.textContent = article.category;
+    meta.append(tag, date);
+    if (article.readTime) meta.append(`${article.readTime} 分钟阅读`);
+    const heading = document.createElement("h3");
+    heading.textContent = article.title;
+    const excerpt = document.createElement("p");
+    excerpt.textContent = article.summary;
+    link.append(meta, heading, excerpt);
+    return link;
+  }));
+}
+
+function renderFeatured(stars) {
+  const list = document.querySelector("[data-featured]");
+  if (!list || !stars.length) return;
+  const paths = {
+    "ai-price-map": '<path d="M3 4v16h18M6 14l5-5 3 3 7-7m-5 0h5v5"/>',
+    xiaoka: '<path d="M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/>',
+    "overseas-lead-finder": '<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/>'
+  };
+  const captions = {
+    "ai-price-map": "对比各地 GPT 订阅价格，跟踪 AI 动态",
+    xiaoka: "用漫画记公考常识，按间隔复习",
+    "overseas-lead-finder": "按产品和行业整理海外客户线索"
+  };
+  list.replaceChildren(...stars.slice(0, 3).map((star) => {
+    const link = document.createElement("a");
+    link.href = star.url;
+    link.dataset.starId = star.id;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    const icon = document.createElement("span");
+    icon.className = "featured-icon";
+    const path = paths[star.id] || '<path d="m8 7-5 5 5 5m8-10 5 5-5 5m-2-14-4 18"/>';
+    icon.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${path}</svg>`;
+    const copy = document.createElement("span");
+    const heading = document.createElement("strong");
+    heading.textContent = star.name;
+    const summary = document.createElement("small");
+    summary.textContent = captions[star.id] || star.description;
+    copy.append(heading, summary);
+    link.append(icon, copy);
+    return link;
+  }));
+}
+
+function initPreviewSwitch() {
+  const buttons = document.querySelectorAll(".project-modes button");
+  if (!buttons.length) return;
+  buttons.forEach((button) => button.addEventListener("click", () => {
+    for (const item of buttons) {
+      item.setAttribute("aria-pressed", String(item === button));
+      document.getElementById(item.getAttribute("aria-controls")).hidden = item !== button;
+    }
+  }));
+  const syncHash = () => {
+    if (location.hash === "#project-constellation") {
+      document.querySelector('[aria-controls="constellation"]').click();
+    }
+  };
+  syncHash();
+  window.addEventListener("hashchange", syncHash);
+}
+
+function initLiquidControls() {
+  for (const group of document.querySelectorAll(".site-nav, .finder-toolbar, .project-modes")) {
+    const move = (item) => {
+      group.style.setProperty("--lens-show", item ? 1 : 0);
+      if (!item) return;
+      group.style.setProperty("--lens-width", item.offsetWidth + "px");
+      group.style.setProperty("--lens-left", item.offsetLeft + "px");
+    };
+    const restore = () => move(group.querySelector('[aria-current="page"], [aria-pressed="true"]'));
+    const follow = (event) => {
+      const item = event.target.closest("a,button");
+      if (item) move(item);
+    };
+    group.addEventListener("pointerover", follow);
+    group.addEventListener("focusin", follow);
+    group.addEventListener("pointerleave", restore);
+    group.addEventListener("focusout", restore);
+    new MutationObserver(restore).observe(group, {subtree:true, attributeFilter:["aria-pressed"]});
+    if ("ResizeObserver" in window) new ResizeObserver(restore).observe(group);
+    restore();
+  }
+  for (const link of document.querySelectorAll(".hero-actions a")) {
+    link.addEventListener("pointermove", (event) => {
+      const rect = link.getBoundingClientRect();
+      link.style.setProperty("--x", (event.clientX - rect.left) + "px");
+      link.style.setProperty("--y", (event.clientY - rect.top) + "px");
+    });
+  }
+}
+
 initNavigation();
+initPreviewSwitch();
+initLiquidControls();
 
 function initHomeTimeScene() {
   if (!document.body.classList.contains("home-page")) return;
@@ -1277,6 +1394,11 @@ function initHomeTimeScene() {
   const setWallpaper = (classic) => {
     document.body.classList.toggle("classic-earth", classic);
     toggle?.setAttribute("aria-pressed", String(classic));
+    const label = classic ? "切换到土星壁纸" : "切换到地球壁纸";
+    toggle?.setAttribute("aria-label", label);
+    toggle?.setAttribute("title", label);
+    const number = toggle?.querySelector("[data-wallpaper-label]");
+    if (number) number.textContent = classic ? "02 / 02" : "01 / 02";
   };
   try {
     setWallpaper(localStorage.getItem("blog-wallpaper") === "classic");

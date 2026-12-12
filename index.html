@@ -8,7 +8,7 @@
       content="止鹜个人博客：阅读、学习、创作、资源整理的个人数字工作台。"
     />
     <title>止鹜个人博客</title>
-    <link rel="preload" href="assets/orbit.png" as="image" fetchpriority="high" />
+    <link rel="preload" href="assets/saturn.png" as="image" fetchpriority="high" />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=1" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,8 +16,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/styles.css?v=20261212" />
-    <link rel="stylesheet" href="assets/orbit.css?v=20261212" />
+    <link rel="stylesheet" href="assets/styles.css?v=20261212b" />
+    <link rel="stylesheet" href="assets/journal.css?v=20261212b" />
   </head>
   <body class="home-page">
     <canvas id="starfield" aria-hidden="true"></canvas>
@@ -25,7 +25,11 @@
     <div class="page-shell">
       <header class="site-header">
         <a class="brand" href="index.html" aria-label="止鹜个人博客首页">
-          <span class="brand-mark" aria-hidden="true"></span>
+          <svg viewBox="0 0 40 40" class="planet-logo" aria-hidden="true">
+            <circle cx="20" cy="20" r="12.7" />
+            <path d="M8.9 17.2C-5 28.6.7 32.6 19.8 23.5S45 5.2 30 10.8" />
+            <path d="m32 25 .9 2.7 2.8.9-2.8.9-.9 2.7-.9-2.7-2.8-.9 2.8-.9Z" fill="currentColor" stroke="none" />
+          </svg>
           <span>止鹜个人博客</span>
         </a>
         <nav class="site-nav" aria-label="主导航">
@@ -45,70 +49,56 @@
       </header>
 
       <main>
-        <section class="intro-hero" aria-labelledby="home-title">
+        <section class="intro-hero" aria-labelledby="station-title">
           <div class="hero-content">
-            <p class="eyebrow">Personal Digital Garden</p>
-            <h1 id="home-title">止鹜个人博客</h1>
-            <p class="subtitle">我的阅读、学习、创作与工具实验室。</p>
-            <button type="button" class="hero-search" aria-label="打开全站搜索" aria-haspopup="dialog">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
-              <span>搜索文章、项目、笔记、工具…</span>
-              <kbd>Ctrl K</kbd>
-            </button>
+            <p class="eyebrow">Zhiwu’s Blog</p>
+            <h1 id="station-title">你好，我是<span>止鹜</span></h1>
+            <p class="subtitle">在这里写下读过的书、做过的项目，<br />也记录技术探索与生活里的灵感。</p>
+            <div class="hero-actions">
+              <a class="read-link" href="articles/">阅读文章 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+              <a class="profile-link" href="about/">关于我</a>
+            </div>
           </div>
-          <nav class="hero-entry-grid" aria-label="站点核心入口">
-            <a href="articles/">
-              <img src="assets/reading.svg" alt="" width="68" height="68" />
-              <span><strong>读文章</strong><small>建站记录、学习复盘与随笔</small></span>
-            </a>
-            <a href="projects/">
-              <img src="assets/modules.svg" alt="" width="68" height="68" />
-              <span><strong>看项目</strong><small>个人作品、工具与实验应用</small></span>
-            </a>
-            <a href="knowledge/">
-              <img src="assets/crystal.svg" alt="" width="68" height="68" />
-              <span><strong>进知识库</strong><small>阅读摘录、学习与个人笔记</small></span>
-            </a>
-          </nav>
-          <a class="explore" href="#station">向下探索<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
-          <button class="scene-toggle" type="button" aria-label="使用经典地球壁纸" aria-pressed="false" title="切换壁纸">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="4"/><circle cx="9" cy="10" r="2"/><path d="m5 19 4-4 2 2 5-6 5 6"/></svg>
+          <button class="scene-toggle" type="button" aria-label="切换到地球壁纸" aria-pressed="false" title="切换壁纸">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7 5 5-5 5"/></svg>
+            <span data-wallpaper-label>01 / 02</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7 5 5-5 5"/></svg>
           </button>
         </section>
 
-        <section class="station-section reveal" id="station" aria-labelledby="station-title">
-          <img class="station-image" src="assets/station.png" loading="lazy" alt="" />
-          <div class="station-heading">
-            <p class="eyebrow">Orbital Station</p>
-            <h2 id="station-title">个人空间站</h2>
-            <nav class="station-dock" aria-label="个人空间站舱室">
-              <a href="articles/" data-icon="book">阅读舱</a>
-              <a href="projects/" data-icon="folder">项目舱</a>
-              <a href="practice/" data-icon="language">学习舱</a>
-              <a href="tools/" data-icon="sliders">工具舱</a>
-            </nav>
-            <a class="station-journey-link" href="journey/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8v8l6-4Z"/></svg>人生时间电影</a>
-          </div>
-        </section>
-
-        <section id="project-constellation" class="section-block constellation-section" aria-labelledby="constellation-title" data-project-stars data-star-limit="6" data-star-scale="1.08">
-          <div class="constellation-heading reveal">
-            <div class="constellation-copy">
-              <p class="eyebrow">Project Constellation</p>
-              <h2 id="constellation-title">项目星图</h2>
-              <p>展示近期活跃的重点项目；点击任意星球即可访问对应作品。</p>
+        <div class="journal-columns" id="station">
+          <section class="writing-feed" aria-labelledby="writing-title">
+            <div class="section-heading">
+              <h2 id="writing-title">最新文章</h2>
+              <a class="more" href="articles/">全部文章 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
             </div>
-            <a class="constellation-link" href="projects/">查看全部项目 <span aria-hidden="true">→</span></a>
-          </div>
-          <div class="constellation-shell reveal">
-            <div class="constellation-sky" data-star-map aria-label="项目星图预览"></div>
-          </div>
-        </section>
+            <div class="story-list" data-home-articles aria-live="polite">
+              <a href="articles/">浏览文章列表</a>
+            </div>
+          </section>
 
-        <section class="section-block recent-section">
-          <div class="section-heading reveal">
-            <p class="eyebrow">Recent Updates</p>
-            <h2>最近更新</h2>
+          <section id="project-constellation" aria-labelledby="constellation-title" data-project-stars data-star-limit="6">
+            <div class="section-heading">
+              <h2 id="constellation-title">精选项目</h2>
+              <div class="project-modes" role="group" aria-label="项目预览方式">
+                <button type="button" aria-pressed="true" aria-label="项目列表" title="列表" aria-controls="featured">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M3 6h.25M3 12h.25M3 18h.25"/></svg>
+                </button>
+                <button type="button" aria-pressed="false" aria-label="项目星图" title="星图" aria-controls="constellation">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="16" r="2.4"/><circle cx="10" cy="5" r="2.4"/><circle cx="19" cy="13" r="2.4"/><path d="m6 13.8 3-6.6m2.8-.6 5.4 4.8M7.4 15.5l9.2-2"/></svg>
+                </button>
+              </div>
+            </div>
+            <div id="featured" class="featured" data-featured><a href="projects/">浏览项目列表</a></div>
+            <div class="constellation-sky" data-star-map id="constellation" aria-label="项目星图预览" hidden></div>
+            <a class="more" href="projects/">全部项目 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+          </section>
+        </div>
+
+        <section class="recent-section" aria-labelledby="changes-title">
+          <div class="section-heading">
+            <h2 id="changes-title">最近更新</h2>
+            <a class="more" href="journey/">个人时间轴 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
           </div>
           <div class="recent-grid" data-recent-updates aria-live="polite">
             <div class="glass-card recent-card">
@@ -131,9 +121,9 @@
 
       <footer class="site-footer">
         <span>© 2026 止鹜个人博客</span>
-        <span>GitHub Pages · Personal Digital Garden</span>
+        <a href="contact/">联系我 ↗</a>
       </footer>
     </div>
-    <script src="assets/main.js?v=20261212"></script>
+    <script src="assets/main.js?v=20261212b"></script>
   </body>
 </html>

@@ -95,7 +95,7 @@ function getPublicArticles(articles) {
 }
 
 function articleMeta(article) {
-  return `${article.date} · ${article.category} · ${article.readTime} min read`;
+  return `${article.date} · ${article.category} · ${article.readTime} 分钟阅读`;
 }
 
 function uniqueSorted(values) {
@@ -143,7 +143,7 @@ function renderArticleFilters(articles) {
       </label>
       <label>
         <span>搜索</span>
-        <input type="search" value="${escapeHtml(articleFilters.query)}" placeholder="标题 / 摘要 / slug" data-public-article-search />
+        <input type="search" value="${escapeHtml(articleFilters.query)}" placeholder="搜索标题、摘要或文章路径" data-public-article-search />
       </label>
     </div>
   `;
