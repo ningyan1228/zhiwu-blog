@@ -17,7 +17,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="assets/styles.css?v=20261212b" />
-    <link rel="stylesheet" href="assets/journal.css?v=20261212b" />
+    <link rel="stylesheet" href="assets/journal.css?v=20261212c" />
   </head>
   <body class="home-page">
     <canvas id="starfield" aria-hidden="true"></canvas>
@@ -77,21 +77,12 @@
             </div>
           </section>
 
-          <section id="project-constellation" aria-labelledby="constellation-title" data-project-stars data-star-limit="6">
+          <section id="featured-projects" aria-labelledby="featured-title">
             <div class="section-heading">
-              <h2 id="constellation-title">精选项目</h2>
-              <div class="project-modes" role="group" aria-label="项目预览方式">
-                <button type="button" aria-pressed="true" aria-label="项目列表" title="列表" aria-controls="featured">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M3 6h.25M3 12h.25M3 18h.25"/></svg>
-                </button>
-                <button type="button" aria-pressed="false" aria-label="项目星图" title="星图" aria-controls="constellation">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="16" r="2.4"/><circle cx="10" cy="5" r="2.4"/><circle cx="19" cy="13" r="2.4"/><path d="m6 13.8 3-6.6m2.8-.6 5.4 4.8M7.4 15.5l9.2-2"/></svg>
-                </button>
-              </div>
+              <h2 id="featured-title">精选项目</h2>
+              <a class="more" href="projects/">全部项目 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
             </div>
-            <div id="featured" class="featured" data-featured><a href="projects/">浏览项目列表</a></div>
-            <div class="constellation-sky" data-star-map id="constellation" aria-label="项目星图预览" hidden></div>
-            <a class="more" href="projects/">全部项目 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+            <div class="featured" data-featured><a href="projects/">浏览项目列表</a></div>
           </section>
         </div>
 
@@ -124,6 +115,6 @@
         <a href="contact/">联系我 ↗</a>
       </footer>
     </div>
-    <script src="assets/main.js?v=20261212b"></script>
+    <script src="assets/main.js?v=20261212c"></script>
   </body>
 </html>

@@ -22,11 +22,11 @@
   {
     "date": "2026.07",
     "eyebrow": "OBSERVE",
-    "title": "\u9879\u76ee\u661f\u56fe\u5f00\u59cb\u611f\u77e5\u6765\u8bbf",
-    "description": "\u9879\u76ee\u4e0d\u518d\u53ea\u662f\u9759\u6001\u5165\u53e3\u3002\u6bcf\u4e00\u6b21\u771f\u5b9e\u8bbf\u95ee\u90fd\u4f1a\u8fd4\u56de\u4e00\u7c92\u661f\u5c18\uff0c\u6210\u4e3a\u7ad9\u70b9\u8fd0\u884c\u7684\u5fae\u5c0f\u4fe1\u53f7\u3002",
-    "detail": "VISITOR DUST SIGNAL CONNECTED",
-    "href": "index.html#project-constellation",
-    "action": "\u67e5\u770b\u9879\u76ee\u661f\u56fe",
+    "title": "\u5f00\u59cb\u8bb0\u5f55\u9879\u76ee\u8bbf\u95ee\u91cf",
+    "description": "\u63a5\u5165\u8bbf\u95ee\u7edf\u8ba1\uff0c\u4e86\u89e3\u6bcf\u5929\u6709\u591a\u5c11\u4eba\u4f7f\u7528\u8fd9\u4e9b\u9879\u76ee\u3002",
+    "detail": "VISIT TRACKING CONNECTED",
+    "href": "index.html#featured-projects",
+    "action": "\u67e5\u770b\u7cbe\u9009\u9879\u76ee",
     "tone": "blue"
   },
   {
@@ -44,9 +44,9 @@
     "eyebrow": "BUILD",
     "title": "\u628a\u60f3\u6cd5\u53d8\u6210\u53ef\u8fd0\u884c\u7684\u9879\u76ee",
     "description": "\u4ece\u5b66\u4e60\u8d44\u6599\u5e93\u5230\u9605\u8bfb\u5de5\u5177\uff0c\u6bcf\u4e2a\u9879\u76ee\u90fd\u662f\u4e00\u6b21\u628a\u5174\u8da3\u63a8\u8fdb\u73b0\u5b9e\u7684\u5c1d\u8bd5\u3002",
-    "detail": "PROJECT CONSTELLATION EXPANDING",
+    "detail": "PROJECT COLLECTION EXPANDING",
     "href": "projects/",
-    "action": "\u67e5\u770b\u9879\u76ee\u661f\u56fe",
+    "action": "\u67e5\u770b\u5168\u90e8\u9879\u76ee",
     "tone": "violet"
   },
   {

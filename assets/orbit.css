@@ -88,7 +88,7 @@ main { flex: 1; padding-top: 122px }
   color: var(--cyan); font-size: 11px; font-weight: 600;
   letter-spacing: .19em; line-height: 1.5; text-transform: uppercase;
 }
-:is(.site-nav, .command-trigger, .theme-toggle, .scene-toggle, .menu-toggle, .hero-search, .hero-entry-grid a, .station-dock a, .constellation-link, .article-back) {
+:is(.site-nav, .command-trigger, .theme-toggle, .scene-toggle, .menu-toggle, .hero-search, .hero-entry-grid a, .station-dock a, .article-back) {
   color: #fff; border: var(--edge); box-shadow: var(--lens);
   background: linear-gradient(135deg, #cae5ff22, #a6cfff08 52%, #b1ccff18), #142b4b50;
   -webkit-backdrop-filter: blur(20px) saturate(145%);
@@ -143,7 +143,7 @@ main { flex: 1; padding-top: 122px }
 .command-trigger, .theme-toggle, .scene-toggle { display: grid }
 @media (hover:hover) {
   .site-nav a:hover, .command-trigger:hover, .theme-toggle:hover, .scene-toggle:hover, .menu-toggle:hover,
-  .hero-search:hover, .station-dock a:hover, .constellation-link:hover { background-color: #ccdeff40 }
+  .hero-search:hover, .station-dock a:hover { background-color: #ccdeff40 }
   .theme-toggle:hover .theme-toggle-sun { color: #ffe197 }
 }
 
@@ -213,7 +213,7 @@ kbd, .command-searchbar button {
 @keyframes drift { 50% { transform: translateY(5px) } }
 .scene-toggle { position: absolute; right: 0; bottom: 4%; width: 38px; height: 38px }
 .scene-toggle svg { width: 18px }
-.station-section, .constellation-shell {
+.station-section {
   position: relative; isolation: isolate; overflow: hidden; border-radius: 32px;
   background: #050d20; color: #fff; border: 1px solid #cde4ff40;
 }
@@ -221,7 +221,7 @@ kbd, .command-searchbar button {
 .station-image { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; object-fit: cover }
 .station-heading { padding: clamp(32px, 5vw, 80px); width: fit-content }
 .station-dock { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-block: 30px }
-.station-dock a, .constellation-link, .station-journey-link, .article-back, .button, .card-link, .backup-link, .practice-subcard {
+.station-dock a, .station-journey-link, .article-back, .button, .card-link, .backup-link, .practice-subcard {
   display: inline-flex; justify-content: center; align-items: center; gap: 10px;
   font-size: 14px; font-weight: 550; min-height: 42px; padding: 0 18px; border-radius: 50px;
 }
@@ -232,112 +232,16 @@ kbd, .command-searchbar button {
 
 .section-block { margin-top: 44px }
 .home-page .section-block { margin-top: clamp(54px, 6vw, 84px) }
-.constellation-heading, .knowledge-section-heading {
+.knowledge-section-heading {
   display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
 }
-.constellation-heading, .section-heading, .knowledge-section-heading {
+.section-heading, .knowledge-section-heading {
   color: #f5f9ff; margin-bottom: 24px; text-shadow: 0 2px 12px #010b24;
 }
-:is(.station-heading, .constellation-heading, .section-heading, .knowledge-section-heading, .page-hero, .journey-opening) .eyebrow { color: #a0d6ff }
-:is(.constellation-heading, .section-heading, .station-heading, .knowledge-section-heading) h2 {
+:is(.station-heading, .section-heading, .knowledge-section-heading, .page-hero, .journey-opening) .eyebrow { color: #a0d6ff }
+:is(.section-heading, .station-heading, .knowledge-section-heading) h2 {
   font-size: clamp(25px, 2.5vw, 38px); font-weight: 600; margin-top: 6px;
 }
-.constellation-copy p:last-child { font-size: 15px; margin-top: 10px; color: #c8d8f1 }
-.constellation-link { text-shadow: none }
-.constellation-sky {
-  position: relative; height: clamp(360px, 32vw, 460px);
-  background: linear-gradient(#00081824, #000b2060), url("earth-starry-panorama.png") center 47% / cover;
-}
-.project-star {
-  position: absolute;
-  top: var(--star-y);
-  left: var(--star-x);
-  z-index: 1;
-  display: grid;
-  width: max-content;
-  min-width: 88px;
-  text-wrap: balance;
-  justify-items: center;
-  gap: 9px;
-  color: var(--text);
-  text-align: center;
-  translate: -50% -50%;
-  transition: none;
-  animation: projectStarFloat 5.8s ease-in-out infinite alternate;
-  animation-delay: var(--star-delay);
-}
-
-.project-star-core {
-  position: relative;
-  display: block;
-  width: var(--star-size);
-  height: var(--star-size);
-  border-radius: 50%;
-  background: radial-gradient(circle, #ffffff 0 10%, var(--star-color) 34%, transparent 72%);
-  box-shadow:
-    0 0 calc(28px * var(--star-glow)) var(--star-color-soft),
-    0 0 calc(70px * var(--star-glow)) var(--star-color-faint);
-}
-
-.project-star-core::before {
-  position: absolute;
-  inset: -22%;
-  content: "";
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--star-color-faint), transparent 66%);
-  opacity: var(--star-glow);
-}
-
-.project-star-core::after {
-  position: absolute;
-  inset: 47% -34%;
-  content: "";
-  height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.72), transparent);
-  transform: rotate(-28deg);
-}
-
-.project-star-name {
-  max-width: min(100%, 148px);
-  padding: 6px 13px;
-  border: 1px solid rgba(248, 250, 252, 0.12);
-  border-radius: 999px;
-  background: rgba(8, 13, 26, 0.68);
-  color: #eef5ff;
-  font-size: 13px;
-  font-weight: 550;
-  line-height: 1.25;
-  backdrop-filter: blur(10px);
-}
-
-.project-star-blue { --star-color: #61dafb; --star-color-soft: rgba(97, 218, 251, 0.72); --star-color-faint: rgba(97, 218, 251, 0.24); }
-.project-star-sunrise { --star-color: #fbbf24; --star-color-soft: rgba(251, 191, 36, 0.78); --star-color-faint: rgba(251, 113, 36, 0.26); }
-.project-star-mint { --star-color: #34d399; --star-color-soft: rgba(52, 211, 153, 0.72); --star-color-faint: rgba(45, 212, 191, 0.24); }
-.project-star-violet { --star-color: #a78bfa; --star-color-soft: rgba(167, 139, 250, 0.74); --star-color-faint: rgba(216, 180, 254, 0.24); }
-.project-star-amber { --star-color: #fcd34d; --star-color-soft: rgba(252, 211, 77, 0.7); --star-color-faint: rgba(251, 191, 36, 0.22); }
-.project-star-cyan { --star-color: #67e8f9; --star-color-soft: rgba(103, 232, 249, 0.74); --star-color-faint: rgba(34, 211, 238, 0.22); }
-.project-star-green { --star-color: #86efac; --star-color-soft: rgba(134, 239, 172, 0.7); --star-color-faint: rgba(74, 222, 128, 0.22); }
-.project-star-rose { --star-color: #fda4af; --star-color-soft: rgba(253, 164, 175, 0.72); --star-color-faint: rgba(244, 114, 182, 0.22); }
-.project-star-teal { --star-color: #5eead4; --star-color-soft: rgba(94, 234, 212, 0.72); --star-color-faint: rgba(45, 212, 191, 0.22); }
-
-.project-star.is-offline .project-star-core,
-.project-star.is-pending .project-star-core {
-  filter: grayscale(0.45);
-  opacity: 0.68;
-}
-@keyframes projectStarFloat {
-  from { transform: translateY(-4px) }
-  to { transform: translateY(7px) }
-}
-.project-star:hover .project-star-name { background: #e6f3ff; color: #0d2444 }
-.project-star-core { transition: transform .3s }
-.project-star:hover .project-star-core { transform: scale(1.14) }
-.project-star:nth-child(1) { left: 13%; top: 36% }
-.project-star:nth-child(2) { left: 28%; top: 70% }
-.project-star:nth-child(3) { left: 41%; top: 26% }
-.project-star:nth-child(4) { left: 56%; top: 61% }
-.project-star:nth-child(5) { left: 72%; top: 29% }
-.project-star:nth-child(6) { left: 86%; top: 73% }
 .glass-card, .about-intro, .finder-project-card, .practice-folder, .article-filter-bar {
   position: relative; background: linear-gradient(145deg, #d1e6ff0b, transparent 55%), var(--panel);
   border-radius: 24px; border: 1px solid var(--line); box-shadow: var(--shadow);
@@ -586,7 +490,7 @@ option { background: var(--sheet); color: var(--text) }
 .command-palette :is(kbd, .command-searchbar button) { border-color: var(--line); background: var(--chip) }
 
 /* Light glass on a space background needs its own high-contrast foreground. */
-.light-theme :is(.site-nav,.command-trigger,.theme-toggle,.menu-toggle,.scene-toggle,.hero-search,.hero-entry-grid a,.station-dock a,.constellation-link,.article-back) {
+.light-theme :is(.site-nav,.command-trigger,.theme-toggle,.menu-toggle,.scene-toggle,.hero-search,.hero-entry-grid a,.station-dock a,.article-back) {
   color: #102440; background: linear-gradient(125deg,#ffffff6e,#ffffff20),#d3e7ffca;
   border-color: #ffffff94; box-shadow: inset 0 1px 2px #fff, inset 0 -1px 3px #e2edff88, 0 6px 30px #000c2933;
 }
@@ -595,7 +499,7 @@ option { background: var(--sheet); color: var(--text) }
 .light-theme .hero-entry-grid small, .light-theme .hero-search kbd { color: #324b6a }
 .light-theme .hero-search kbd { border-color: #6883a570 }
 .light-theme .theme-toggle:hover .theme-toggle-sun { color: #a35a12 }
-.light-theme :is(.site-nav a,.command-trigger,.theme-toggle,.menu-toggle,.hero-search,.hero-entry-grid a,.station-dock a,.constellation-link):hover {
+.light-theme :is(.site-nav a,.command-trigger,.theme-toggle,.menu-toggle,.hero-search,.hero-entry-grid a,.station-dock a):hover {
   background-color: #f7fbffed;
 }
 @media (max-width: 1030px) {
@@ -643,16 +547,10 @@ option { background: var(--sheet); color: var(--text) }
   .intro-hero .eyebrow::before, .intro-hero .eyebrow::after { width: 6vw }
   .subtitle { font-size: clamp(14px,3.7vw,18px); letter-spacing: .035em }
   .hero-search { max-width: 360px; font-size: 14px; height: 48px }
-  .station-section, .constellation-shell { border-radius: 24px }
+  .station-section { border-radius: 24px }
   .station-heading { padding: 24px }
   .station-dock { gap: 10px; margin-block: 18px }
   .station-dock a { font-size: 14px; padding: 12px 14px }
-  .constellation-sky {
-    display: grid; grid-template-columns: repeat(3, minmax(0,1fr));
-    place-items: center; gap: 8px; padding: 16px;
-  }
-  .project-star { position: static; translate: none; animation: none; width: 100%; min-width: 0 }
-  .project-star-core { max-width: 54px; max-height: 54px }
   .site-status-strip { gap: 8px 16px; text-align: center; font-size: 12px }
   .site-footer { margin-top: 36px; font-size: 12px }
   .finder-titlebar { gap: 12px }
@@ -683,7 +581,6 @@ option { background: var(--sheet); color: var(--text) }
   .station-section { margin-top: 18px }
   .station-heading { width: 100%; padding: 185px 20px 20px; background: linear-gradient(transparent 28%,#020d25eb 64%) }
   .station-image { height: 69%; object-position: 90% center }
-  .constellation-sky { grid-template-columns: repeat(2,minmax(0,1fr)); height: 435px; padding: 14px 6px }
   .recent-grid, .knowledge-grid { grid-template-columns: 100%; gap: 16px }
   .recent-card, .knowledge-card, .giscus-panel { padding: 20px }
   .finder-view-button, .tool-filter-button { padding: 8px 12px; font-size: 13px }

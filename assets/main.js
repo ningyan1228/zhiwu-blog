@@ -492,7 +492,7 @@ function initAnalytics() {
         .trim()
         .slice(0, 100),
       href: target.href || "",
-    projectId: (target.closest("[data-star-id]") || target).dataset.starId || "",
+      projectId: target.dataset.projectId || "",
     });
   });
 }
@@ -517,179 +517,8 @@ function formatStatusTime(value) {
 }
 
 
-const PROJECT_STARS_FALLBACK = "assets/project-stars.json";
-const PROJECT_STARS_STATUS_ENDPOINT = `${BLOG_PROXY_BASE}/api/project-stars`;
+const PROJECT_CATALOG = "assets/project-stars.json?v=20261212c";
 const RECENT_UPDATES_ENDPOINT = "https://api.github.com/repos/ningyan1228/zhiwu-blog/commits?per_page=3";
-
-function clampProjectStar(value, min, max) {
-  return Math.min(max, Math.max(min, Number(value) || 0));
-}
-
-function daysSinceProjectUpdate(value) {
-  if (!value) return 999;
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return 999;
-  return Math.max(0, Math.floor((Date.now() - date.getTime()) / 86400000));
-}
-
-function getProjectStarBrightness(star) {
-  const activity = clampProjectStar(star.activity, 0, 100) / 100;
-  const freshness = Math.max(0.22, 1 - daysSinceProjectUpdate(star.lastUpdated) / 45);
-  const health = star.status === "online" ? 1 : star.status === "checking" ? 0.62 : star.status === "static" ? 0.72 : 0.38;
-  return Math.max(0.28, Math.min(1, activity * 0.42 + freshness * 0.34 + health * 0.24));
-}
-
-function getProjectStarStatusText(star) {
-  if (star.status === "online") return "在线";
-  if (star.status === "offline") return "离线";
-  if (star.status === "static") return "静态星";
-  if (star.status === "checking") return "检测中";
-  return star.healthUrl ? "待检测" : "静态星";
-}
-
-function getProjectStarTime(value) {
-  if (!value) return "未记录";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return value;
-  return date.toLocaleDateString("zh-CN", { month: "2-digit", day: "2-digit" });
-}
-
-async function fetchProjectStarJson(url, options = {}) {
-  const response = await fetch(url, { cache: "no-store", ...options });
-  if (!response.ok) throw new Error(`Request failed: ${url}`);
-  return response.json();
-}
-
-async function fetchProjectStarHealth(star) {
-  if (!star.healthUrl) return { ...star, status: star.status || "static" };
-
-  const controller = new AbortController();
-  const timeout = window.setTimeout(() => controller.abort(), 3600);
-
-  try {
-    const startedAt = performance.now();
-    const response = await fetch(star.healthUrl, {
-      cache: "no-store",
-      mode: "no-cors",
-      signal: controller.signal
-    });
-    const latency = Math.round(performance.now() - startedAt);
-    if (!response.ok && response.type !== "opaque") throw new Error("health failed");
-    return {
-      ...star,
-      status: "online",
-      latency,
-      checkedAt: new Date().toISOString()
-    };
-  } catch {
-    return {
-      ...star,
-      status: star.status || "offline",
-      checkedAt: new Date().toISOString()
-    };
-  } finally {
-    window.clearTimeout(timeout);
-  }
-}
-
-function mergeProjectStarStatus(stars, remoteItems) {
-  if (!Array.isArray(remoteItems) || !remoteItems.length) return stars;
-  const remoteById = new Map(remoteItems.map((item) => [item.id || item.name, item]));
-  return stars.map((star) => ({ ...star, ...(remoteById.get(star.id) || remoteById.get(star.name) || {}) }));
-}
-
-function renderProjectStars(stars, sourceLabel = "本地星图", metrics = {}) {
-  const root = document.querySelector("[data-project-stars]");
-  if (!root) return;
-
-  const map = root.querySelector("[data-star-map]");
-  const panel = root.querySelector("[data-star-panel]");
-  if (!map) return;
-
-  const normalizedStars = stars.map((star) => ({
-    ...star,
-    status: star.status || (star.healthUrl ? "checking" : "static"),
-    brightness: getProjectStarBrightness(star)
-  }));
-
-  const starLimit = Number(root.dataset.starLimit || 0);
-  const visibleStars = starLimit > 0 ? normalizedStars.slice(0, starLimit) : normalizedStars;
-
-  map.innerHTML = visibleStars.map((star, index) => {
-    const starScale = Math.max(0.5, Number(root.dataset.starScale || 1));
-    const size = Math.round((42 + Math.round(star.brightness * 28)) * starScale);
-    const glow = 0.45 + star.brightness * 0.75;
-    const style = [
-      `--star-x:${clampProjectStar(star.x ?? 50, 8, 92)}%`,
-      `--star-y:${clampProjectStar(star.y ?? 50, 10, 88)}%`,
-      `--star-size:${size}px`,
-      `--star-glow:${glow}`,
-      `--star-delay:${index * 0.18}s`
-    ].join(";");
-
-    return `
-      <a class="project-star project-star-${star.tone || "blue"} is-${star.status}" href="${star.url}" target="_blank" rel="noopener noreferrer" style="${style}" data-star-id="${star.id}">
-        <span class="project-star-core"></span>
-        <span class="project-star-name">${star.name}</span>
-      </a>
-    `;
-  }).join("");
-
-  if (!panel) return;
-
-  const onlineCount = visibleStars.filter((star) => star.status === "online").length;
-  const visitorsToday = Number(metrics.visitorsToday || metrics.uniqueVisitorsToday || 0);
-  const fallbackDust = visibleStars.reduce((sum, star) => sum + Number(star.visitsToday || 0), 0);
-  const dustCount = visitorsToday || fallbackDust;
-  const dustLabel = dustCount > 0 ? `今日有 ${dustCount} 粒星尘经过` : "今日星尘正在汇聚";
-
-  panel.innerHTML = `
-    <span class="constellation-status">${sourceLabel} · ${onlineCount}/${visibleStars.length} 在线</span>
-    <div class="constellation-dust" aria-live="polite">
-      <span></span>
-      <strong>${dustLabel}</strong>
-    </div>
-    <h3>星图状态</h3>
-    <p>最近更新和访问更活跃的项目会更亮；点击任意星星都会留下今日星尘。</p>
-    <div class="constellation-meta">
-      ${visibleStars.map((star) => `
-        <a href="${star.url}" target="_blank" rel="noopener noreferrer" data-star-id="${star.id}">
-          <span>${star.kind || "项目星"}</span>
-          <strong>${star.name}</strong>
-          <em>${getProjectStarStatusText(star)} · ${star.visitsToday || 0} 粒星尘 · ${getProjectStarTime(star.lastUpdated)}</em>
-        </a>
-      `).join("")}
-    </div>
-  `;
-}
-
-async function initProjectStars() {
-  const root = document.querySelector("[data-project-stars]");
-  if (!root) return;
-
-  let stars = [];
-  try {
-    stars = await fetchProjectStarJson(PROJECT_STARS_FALLBACK);
-  } catch {
-    return;
-  }
-
-  renderFeatured(stars);
-  renderProjectStars(stars, "本地星图");
-
-  try {
-    const remote = await fetchProjectStarJson(PROJECT_STARS_STATUS_ENDPOINT);
-    const remoteItems = Array.isArray(remote) ? remote : remote.items;
-    stars = mergeProjectStarStatus(stars, remoteItems);
-    renderProjectStars(stars, "服务器星图", remote);
-    return;
-  } catch {
-    // The unified server endpoint can be added later; per-star health checks keep the map useful now.
-  }
-
-  const checkedStars = await Promise.all(stars.map(fetchProjectStarHealth));
-  renderProjectStars(checkedStars, "Health 自动检测");
-}
 
 function formatRecentUpdateDate(value) {
   const date = new Date(value);
@@ -920,7 +749,7 @@ if (latestArticles) {
   initMeteors();
 }
 initSiteStatus();
-initProjectStars();
+initFeaturedProjects();
 initRecentUpdates();
 initAnalytics();
 
@@ -997,7 +826,7 @@ function initCommandPalette() {
     { title: "\u8fd4\u56de\u9996\u9875", description: "\u6253\u5f00\u4e2a\u4eba\u6570\u5b57\u82b1\u56ed\u9996\u9875", type: "\u547d\u4ee4", url: new URL("./", siteRoot).href, keywords: "\u9996\u9875 \u4e2a\u4eba\u535a\u5ba2 \u6570\u5b57\u82b1\u56ed" },
     { title: "\u8fdb\u5165\u4eba\u751f\u65f6\u95f4\u7535\u5f71", description: "\u6d4f\u89c8\u5efa\u7ad9\u3001\u5b66\u4e60\u4e0e\u9879\u76ee\u7684\u8fdb\u7a0b\u8f68\u8ff9", type: "\u547d\u4ee4", url: new URL("journey/", siteRoot).href, keywords: "\u4eba\u751f \u65f6\u95f4\u8f74 \u8f68\u8ff9 \u7535\u5f71 \u5efa\u7ad9" },
     { title: "\u67e5\u770b\u6700\u65b0\u6587\u7ae0", description: "\u6d4f\u89c8\u5efa\u7ad9\u3001\u9605\u8bfb\u4e0e\u5b66\u4e60\u8bb0\u5f55", type: "\u547d\u4ee4", url: new URL("articles/", siteRoot).href, keywords: "\u6587\u7ae0 \u6700\u65b0 \u5199\u4f5c \u9605\u8bfb" },
-    { title: "\u6253\u5f00\u9879\u76ee\u661f\u56fe", description: "\u67e5\u770b\u8fd1\u671f\u6d3b\u8dc3\u7684\u91cd\u70b9\u9879\u76ee", type: "\u547d\u4ee4", url: new URL("#project-constellation", siteRoot).href, keywords: "\u661f\u56fe \u9879\u76ee \u4f5c\u54c1" },
+    { title: "查看全部项目", description: "浏览项目列表", type: "命令", url: new URL("projects/", siteRoot).href, keywords: "项目 作品" },
     { title: "\u6253\u5f00\u5b66\u4e60\u8d44\u6599\u5e93", description: "\u516c\u8003\u3001\u8003\u7f16\u4e0e\u5b66\u4e60\u8d44\u6599\u6574\u7406\u5165\u53e3", type: "\u547d\u4ee4", url: "https://ningyan1228.github.io/study-resource-library/", keywords: "\u5b66\u4e60\u8d44\u6599\u5e93 \u516c\u8003 \u8003\u7f16 \u6587\u6863" },
     { title: "\u8fdb\u5165\u77e5\u8bc6\u5e93", description: "\u9605\u8bfb\u3001\u5b66\u4e60\u4e0e\u521b\u4f5c\u7b14\u8bb0", type: "\u547d\u4ee4", url: new URL("knowledge/", siteRoot).href, keywords: "\u77e5\u8bc6\u5e93 \u7b14\u8bb0 notion" },
     { title: "\u8054\u7cfb\u6211", description: "\u67e5\u770b\u8054\u7cfb\u65b9\u5f0f\u4e0e\u534f\u4f5c\u5165\u53e3", type: "\u547d\u4ee4", url: new URL("contact/", siteRoot).href, keywords: "\u8054\u7cfb \u90ae\u7bb1 \u5173\u4e8e\u6211" }
@@ -1047,9 +876,9 @@ function initCommandPalette() {
 
   const buildIndex = async () => {
     const collected = [...builtinItems];
-    const [articles, stars, toolsPage, knowledgePage, practicePage] = await Promise.allSettled([
+    const [articles, projects, toolsPage, knowledgePage, practicePage] = await Promise.allSettled([
       fetchText("articles.json").then(JSON.parse),
-      fetchText("assets/project-stars.json").then(JSON.parse),
+      fetchText(PROJECT_CATALOG).then(JSON.parse),
       fetchText("tools/"),
       fetchText("knowledge/"),
       fetchText("practice/")
@@ -1065,13 +894,13 @@ function initCommandPalette() {
       })).filter(Boolean));
     }
 
-    if (stars.status === "fulfilled" && Array.isArray(stars.value)) {
-      collected.push(...stars.value.map((star) => toItem({
-        title: star.name,
-        description: star.description || star.kind,
+    if (projects.status === "fulfilled" && Array.isArray(projects.value)) {
+      collected.push(...projects.value.map((project) => toItem({
+        title: project.name,
+        description: project.description || project.kind,
         type: "\u9879\u76ee",
-        url: star.url,
-        keywords: [star.kind, star.tone, star.id].join(" ")
+        url: project.url,
+        keywords: [project.kind, project.tone, project.id].join(" ")
       })).filter(Boolean));
     }
 
@@ -1109,11 +938,6 @@ function initCommandPalette() {
       return;
     }
     close();
-    if (new URL(item.url).hash === "#project-constellation" && document.querySelector(".project-modes")) {
-      document.querySelector('[aria-controls="constellation"]').click();
-      document.getElementById("project-constellation").scrollIntoView();
-      return;
-    }
     window.location.assign(item.url);
   };
 
@@ -1301,60 +1125,53 @@ function renderStories(articles) {
   }));
 }
 
-function renderFeatured(stars) {
+async function initFeaturedProjects() {
   const list = document.querySelector("[data-featured]");
-  if (!list || !stars.length) return;
+  if (!list) return;
+
+  let projects;
+  try {
+    const response = await fetch(PROJECT_CATALOG, { cache: "no-store" });
+    if (!response.ok) return;
+    projects = await response.json();
+  } catch {
+    return; // Keep the link to the full project list.
+  }
+  if (!Array.isArray(projects) || !projects.length) return;
+
   const paths = {
     "ai-price-map": '<path d="M3 4v16h18M6 14l5-5 3 3 7-7m-5 0h5v5"/>',
     xiaoka: '<path d="M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/>',
-    "overseas-lead-finder": '<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/>'
+    "legend-hall": '<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H3v2a5 5 0 0 0 5 5m9-7h4v2a5 5 0 0 1-5 5m-4 1v4m-4 2h8"/>'
   };
   const captions = {
     "ai-price-map": "对比各地 GPT 订阅价格，跟踪 AI 动态",
     xiaoka: "用漫画记公考常识，按间隔复习",
-    "overseas-lead-finder": "按产品和行业整理海外客户线索"
+    "legend-hall": "浏览球星与明星的人物档案"
   };
-  list.replaceChildren(...stars.slice(0, 3).map((star) => {
+  list.replaceChildren(...projects.slice(0, 3).map((project) => {
     const link = document.createElement("a");
-    link.href = star.url;
-    link.dataset.starId = star.id;
+    link.href = project.url;
+    link.dataset.projectId = project.id;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     const icon = document.createElement("span");
     icon.className = "featured-icon";
-    const path = paths[star.id] || '<path d="m8 7-5 5 5 5m8-10 5 5-5 5m-2-14-4 18"/>';
+    const path = paths[project.id] || '<path d="m8 7-5 5 5 5m8-10 5 5-5 5m-2-14-4 18"/>';
     icon.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${path}</svg>`;
     const copy = document.createElement("span");
     const heading = document.createElement("strong");
-    heading.textContent = star.name;
+    heading.textContent = project.name;
     const summary = document.createElement("small");
-    summary.textContent = captions[star.id] || star.description;
+    summary.textContent = captions[project.id] || project.description;
     copy.append(heading, summary);
     link.append(icon, copy);
     return link;
   }));
 }
 
-function initPreviewSwitch() {
-  const buttons = document.querySelectorAll(".project-modes button");
-  if (!buttons.length) return;
-  buttons.forEach((button) => button.addEventListener("click", () => {
-    for (const item of buttons) {
-      item.setAttribute("aria-pressed", String(item === button));
-      document.getElementById(item.getAttribute("aria-controls")).hidden = item !== button;
-    }
-  }));
-  const syncHash = () => {
-    if (location.hash === "#project-constellation") {
-      document.querySelector('[aria-controls="constellation"]').click();
-    }
-  };
-  syncHash();
-  window.addEventListener("hashchange", syncHash);
-}
-
 function initLiquidControls() {
-  for (const group of document.querySelectorAll(".site-nav, .finder-toolbar, .project-modes")) {
+  for (const group of document.querySelectorAll(".site-nav, .finder-toolbar")) {
     const move = (item) => {
       group.style.setProperty("--lens-show", item ? 1 : 0);
       if (!item) return;
@@ -1384,7 +1201,6 @@ function initLiquidControls() {
 }
 
 initNavigation();
-initPreviewSwitch();
 initLiquidControls();
 
 function initHomeTimeScene() {

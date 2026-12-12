@@ -28,20 +28,6 @@
         "y":  76
     },
     {
-        "id":  "overseas-lead-finder",
-        "name":  "海外潜在客户搜索",
-        "kind":  "获客星",
-        "tone":  "blue",
-        "url":  "https://ningyan1228.github.io/overseas-lead-finder/",
-        "healthUrl":  "",
-        "description":  "管理产品与搜索任务，整理海外潜在客户线索的 B2B 获客工具。",
-        "lastUpdated":  "2026-07-17",
-        "activity":  82,
-        "visitsToday":  0,
-        "x":  58,
-        "y":  42
-    },
-    {
         "id":  "legend-hall",
         "name":  "星耀展馆",
         "kind":  "人物星",
