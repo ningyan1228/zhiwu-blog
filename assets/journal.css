@@ -35,7 +35,7 @@ h1, h2, h3 { line-height: 1.3; font-weight: 700; text-wrap: balance }
 main, .site-footer { width: min(var(--width), 100% - 2 * var(--gutter)); margin-inline: auto }
 main { flex: 1; padding-top: 135px }
 #starfield, .firefly-field, .meteor-field { display: none; pointer-events: none }
-.home-page :is(#starfield,.firefly-field,.meteor-field) { display: block; position:absolute; height: var(--height); max-height:var(--height); z-index:-1; opacity:.38; mask-image: linear-gradient(black 65%,transparent) }
+.home-page :is(#starfield,.firefly-field,.meteor-field) { display: block; position:absolute; height: var(--height); max-height:var(--height); z-index:-2; opacity:.38; mask-image: linear-gradient(black 65%,transparent) }
 .site-footer, .site-status-strip {
   display:flex; align-items: center; flex-wrap:wrap; gap:10px 22px; color: var(--muted-soft);
   border-top: 1px solid var(--line); margin-top:64px; padding-block: 26px; font-size:13px;
@@ -97,18 +97,46 @@ button:active, .hero-actions a:active { transform:scale(.96) }
 }
 .hero-actions a:hover::after { opacity:1 }
 .home-page main { padding-top:0 }
-.home-page::before {
-  content:""; position:absolute; z-index:-2; inset:0 0 auto; height:var(--height);
-  background: linear-gradient(180deg,#010204 48px,transparent 110px,transparent 68%,#090a0d 100%),
-    linear-gradient(90deg,#010204 calc(50% - 880px),transparent calc(50% - 810px),transparent calc(50% + 810px),#010204 calc(50% + 880px)),
-    url("saturn.png") center max(48px, 72%) / min(100%,1760px) auto no-repeat, #010204;
+.planet-stage {
+  position:absolute; inset:0 0 auto; height:var(--height); overflow:hidden; pointer-events:none;
+  --art-width:min(100%,1760px);
 }
-.home-page.classic-earth::before {
+.planet-stage::before, .planet-frame::before, .planet-surface, .planet-stage::after {
+  content:""; position:absolute; inset:0; z-index:-3;
+}
+.planet-surface, .planet-stage::after { z-index:-1 }
+.planet-stage::before { background:#010204 }
+/* The wallpaper, projected globe and drag target share the original 1961 × 802 frame. */
+.planet-frame {
+  position:absolute; aspect-ratio:1961/802; width:var(--art-width);
+  left:calc((100% - var(--art-width)) / 2);
+  top:max(48px,calc((var(--height) - min(100vw,1760px) * 802 / 1961) * .72));
+}
+.planet-frame::before { background:url("saturn.png") center / 100% 100% no-repeat }
+.planet-surface {
+  inset:calc(42 / 802 * 100%) 0 auto auto; width:calc(1316 / 1961 * 100%); height:calc(700 / 802 * 100%);
+  opacity:0; transition:opacity .45s ease;
+}
+.planet-surface.is-ready { opacity:1 }
+.planet-control {
+  position:absolute; z-index:1; pointer-events:auto; border-radius:50%; cursor:grab;
+  left:calc(1017 / 1961 * 100%); top:calc(50 / 802 * 100%);
+  width:calc(696 / 1961 * 100%); height:calc(684 / 802 * 100%);
+  user-select:none; touch-action:pan-y pinch-zoom;
+}
+.planet-control:active { cursor:grabbing; transform:none }
+.planet-stage::after {
+  background: linear-gradient(180deg,#010204 48px,transparent 110px,transparent 68%,#090a0d 100%),
+    linear-gradient(90deg,#010204 calc(50% - 880px),transparent calc(50% - 810px),transparent calc(50% + 810px),#010204 calc(50% + 880px));
+}
+.classic-earth .planet-frame, .classic-earth .planet-stage::after { display:none }
+.classic-earth .planet-stage::before {
   background: linear-gradient(90deg,#00091bd9,transparent 82%), linear-gradient(transparent 65%,#090a0d),url("orbit.png") center / cover;
 }
 
 .intro-hero { min-height:var(--height); position:relative; display:flex; align-items:center; padding-top:56px; color:#f6f6f8 }
-.hero-content { width:50% }
+.hero-content { width:50%; z-index:2 }
+.scene-toggle { z-index:2 }
 .hero-content .eyebrow { display:flex; align-items:center; gap:14px; font-size:12px; letter-spacing:.24em; color:#ead3b7 }
 .hero-content .eyebrow::before { content:"";width:34px; height:1px;background:currentColor }
 .hero-content h1 { font-size:clamp(52px,5.3vw,86px); letter-spacing:-.04em; font-weight:650; line-height:1.22; margin-block:22px }
@@ -422,10 +450,8 @@ kbd, .command-searchbar button {
   .is-list-view .finder-columns, .finder-list-view .finder-project-card { grid-template-columns: minmax(0,1fr) 96px 105px 194px }
 }
 @media (min-width:761px) and (max-width:1030px) {
-  .home-page:not(.classic-earth)::before {
-    background:linear-gradient(#010204 90px,transparent 158px,transparent 64%,#090a0d),
-      url("saturn.png") calc(50% + 26px) center / 100% auto no-repeat, #010204;
-  }
+  .planet-frame { left:26px; top:calc(250px - 100vw * 401 / 1961) }
+  .planet-stage::after { background:linear-gradient(#010204 90px,transparent 158px,transparent 64%,#090a0d) }
   .hero-actions a { padding-inline:20px }
 }
 @media (max-width: 760px) {
@@ -436,11 +462,9 @@ kbd, .command-searchbar button {
   .planet-logo { width:29px; height:29px }
   .command-trigger, .theme-toggle, .menu-toggle { width:37px; height:37px }
   .site-header button svg { width:18px; height:18px }
-  .home-page::before {
-    background:linear-gradient(180deg,#020308aa,transparent 24%,transparent 42%,#090a0d 59%),
-      url("saturn.png") calc(50% - 150px) 42px / auto 320px no-repeat, #010204;
-  }
-  .home-page.classic-earth::before { background:linear-gradient(transparent 25%,#090a0d 60%),url("orbit.png") center top/auto 420px no-repeat,#010204 }
+  .planet-frame { width:auto; height:320px; left:calc(50% - 150px - 160px * 1961 / 802); top:42px }
+  .planet-stage::after { background:linear-gradient(180deg,#020308aa,transparent 24%,transparent 42%,#090a0d 59%) }
+  .classic-earth .planet-stage::before { background:linear-gradient(transparent 25%,#090a0d 60%),url("orbit.png") center top/auto 420px no-repeat,#010204 }
   .intro-hero { align-items:end; padding:0 0 34px }
   .hero-content { width:100%; text-align:center }
   .hero-content .eyebrow { justify-content:center; font-size:10px; gap:10px }
