@@ -17,6 +17,7 @@
     />
     <link rel="stylesheet" href="../assets/styles.css?v=20261212b" />
     <link rel="stylesheet" href="../assets/journal.css?v=20261212c" />
+    <link rel="stylesheet" href="../assets/projects.css?v=20261212e" />
   </head>
   <body class="projects-page">
     <canvas id="starfield" aria-hidden="true"></canvas>
@@ -48,42 +49,18 @@
       </header>
 
       <main>
-        <section class="page-hero reveal">
-          <p class="eyebrow">Projects</p>
-          <h1>项目</h1>
-          <p>
-            从学习工具到创意实验，这里收录了我做过的网站和应用。
-          </p>
-        </section>
+        <div class="gallery-heading">
+          <h1>项目 <span>Projects</span></h1>
+          <button class="catalog-open" type="button" aria-haspopup="dialog" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></svg>
+            项目目录 <span></span>
+          </button>
+        </div>
 
-        <section class="finder-window reveal" aria-label="项目 Finder">
-          <div class="finder-titlebar">
-            <div class="finder-traffic" aria-hidden="true">
-              <span class="traffic-close"></span>
-              <span class="traffic-minimize"></span>
-              <span class="traffic-zoom"></span>
-            </div>
-            <div class="finder-title">止鹜项目</div>
-            <div class="finder-toolbar" role="group" aria-label="项目视图切换">
-              <button class="finder-view-button is-active" type="button" data-view="card" aria-pressed="true">卡片</button>
-              <button class="finder-view-button" type="button" data-view="list" aria-pressed="false">列表</button>
-              <button class="finder-view-button" type="button" data-view="grid" aria-pressed="false">网格</button>
-              <button class="finder-view-button" type="button" data-view="image" aria-pressed="false">图片</button>
-            </div>
-          </div>
-
-          <div class="finder-columns" aria-hidden="true">
-            <span>名称</span>
-            <span>类型</span>
-            <span>更新日期</span>
-            <span>入口</span>
-          </div>
-
-          <div class="finder-projects finder-card-view" id="project-finder">
-            <article class="finder-project-card">
-              <div class="project-preview preview-learning">
-                <span class="project-icon">📚</span>
-              </div>
+        <section class="gallery" role="region" aria-roledescription="轮播" aria-label="项目画廊">
+          <div class="deck" id="project-finder">
+            <article class="work">
+              <img class="art" alt="" draggable="false" src="../assets/gallery/library.webp" fetchpriority="high" />
               <div class="project-main">
                 <p class="project-kind">静态资料站</p>
                 <h2>学习资料库文档</h2>
@@ -109,10 +86,8 @@
               </div>
             </article>
 
-            <article class="finder-project-card">
-              <div class="project-preview preview-weread">
-                <span class="project-icon">📖</span>
-              </div>
+            <article class="work">
+              <img class="art" alt="" draggable="false" src="../assets/gallery/reading.webp" loading="lazy" />
               <div class="project-main">
                 <p class="project-kind">阅读工具</p>
                 <h2>微信读书 Skills 网站</h2>
@@ -138,10 +113,8 @@
               </div>
             </article>
 
-            <article class="finder-project-card">
-              <div class="project-preview preview-wallpaper">
-                <span class="project-icon">🖼</span>
-              </div>
+            <article class="work">
+              <img class="art" alt="" draggable="false" src="../assets/gallery/coast.webp" loading="lazy" />
               <div class="project-main">
                 <p class="project-kind">视觉作品集</p>
                 <h2>朝夕壁纸网站</h2>
@@ -167,10 +140,8 @@
               </div>
             </article>
 
-            <article class="finder-project-card">
-              <div class="project-preview preview-learning">
-                <span class="project-icon">🤖</span>
-              </div>
+            <article class="work">
+              <img class="art" alt="" draggable="false" src="../assets/gallery/coding.webp" loading="lazy" />
               <div class="project-main">
                 <p class="project-kind">AI 学习助手</p>
                 <h2>考公备考助手</h2>
@@ -190,10 +161,8 @@
               </div>
             </article>
 
-            <article class="finder-project-card">
-              <div class="project-preview preview-learning">
-                <span class="project-icon">🧭</span>
-              </div>
+            <article class="work">
+              <img class="art" alt="" draggable="false" src="../assets/gallery/expedition.webp" loading="lazy" />
               <div class="project-main">
                 <p class="project-kind">游戏化学习平台</p>
                 <h2>知识远征</h2>
@@ -212,10 +181,8 @@
                 >立即查看</a>
               </div>
             </article>
-            <article class="finder-project-card">
-              <div class="project-preview preview-learning">
-                <span class="project-icon">🃏</span>
-              </div>
+            <article class="work">
+              <img class="art" alt="" draggable="false" src="../assets/gallery/cards.webp" loading="lazy" />
               <div class="project-main">
                 <p class="project-kind">公考学习工具</p>
                 <h2>上岸小卡</h2>
@@ -234,10 +201,8 @@
                 >立即查看</a>
               </div>
             </article>
-            <article class="finder-project-card">
-              <div class="project-preview preview-weread">
-                <span class="project-icon">🎧</span>
-              </div>
+            <article class="work">
+              <img class="art" alt="" draggable="false" src="../assets/gallery/music.webp" loading="lazy" />
               <div class="project-main">
                 <p class="project-kind">本地音乐播放器</p>
                 <h2>拾音匣</h2>
@@ -257,10 +222,8 @@
               </div>
             </article>
 
-            <article class="finder-project-card">
-              <div class="project-preview preview-wallpaper">
-                <span class="project-icon">💗</span>
-              </div>
+            <article class="work">
+              <img class="art" alt="" draggable="false" src="../assets/gallery/notes.webp" loading="lazy" />
               <div class="project-main">
                 <p class="project-kind">内容创作工具</p>
                 <h2>小红书情绪文案生成器</h2>
@@ -283,10 +246,8 @@
               </div>
             </article>
 
-            <article class="finder-project-card">
-              <div class="project-preview preview-learning">
-                <span class="project-icon">🔗</span>
-              </div>
+            <article class="work">
+              <img class="art" alt="" draggable="false" src="../assets/gallery/station.webp" loading="lazy" />
               <div class="project-main">
                 <p class="project-kind">实用效率工具</p>
                 <h2>网盘链接提取器</h2>
@@ -306,10 +267,8 @@
               </div>
             </article>
 
-            <article class="finder-project-card">
-              <div class="project-preview preview-weread">
-                <span class="project-icon">📚</span>
-              </div>
+            <article class="work">
+              <img class="art" alt="" draggable="false" src="../assets/gallery/forest.webp" loading="lazy" />
               <div class="project-main">
                 <p class="project-kind">阅读资源库</p>
                 <h2>电子书资料库</h2>
@@ -329,10 +288,8 @@
               </div>
             </article>
 
-            <article class="finder-project-card">
-              <div class="project-preview preview-learning">
-                <span class="project-icon">🌅</span>
-              </div>
+            <article class="work">
+              <img class="art" alt="" draggable="false" src="../assets/gallery/dawn.webp" loading="lazy" />
               <div class="project-main">
                 <p class="project-kind">公考学习工具</p>
                 <h2>公考早自习</h2>
@@ -351,10 +308,8 @@
                 >立即查看</a>
               </div>
             </article>
-            <article class="finder-project-card">
-              <div class="project-preview preview-learning">
-                <span class="project-icon">🧾</span>
-              </div>
+            <article class="work">
+              <img class="art" alt="" draggable="false" src="../assets/gallery/bamboo.webp" loading="lazy" />
               <div class="project-main">
                 <p class="project-kind">教学设计工具</p>
                 <h2>教师教案生成</h2>
@@ -376,10 +331,8 @@
                 >密码查看</a>
               </div>
             </article>
-            <article class="finder-project-card">
-              <div class="project-preview preview-wallpaper">
-                <span class="project-icon">🏆</span>
-              </div>
+            <article class="work">
+              <img class="art" alt="" draggable="false" src="../assets/gallery/hall.webp" loading="lazy" />
               <div class="project-main">
                 <p class="project-kind">人物档案馆</p>
                 <h2>星耀展馆</h2>
@@ -398,10 +351,8 @@
                 >立即查看</a>
               </div>
             </article>
-            <article class="finder-project-card">
-              <div class="project-preview preview-weread">
-                <span class="project-icon">📊</span>
-              </div>
+            <article class="work">
+              <img class="art" alt="" draggable="false" src="../assets/gallery/map.webp" loading="lazy" />
               <div class="project-main">
                 <p class="project-kind">AI 情报工具</p>
                 <h2>AI价格地图</h2>
@@ -421,7 +372,23 @@
               </div>
             </article>
           </div>
+          <div class="deck-nav" hidden>
+            <button type="button" aria-label="上一个项目" class="step prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+            <span class="position"></span>
+            <div class="scrubber" role="group" aria-label="选择项目"></div>
+            <span class="total"></span>
+            <button type="button" aria-label="下一个项目" class="step next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          </div>
+          <div class="sr-only" role="status"></div>
         </section>
+
+        <dialog class="catalog" aria-labelledby="catalog-title">
+          <div class="catalog-heading">
+            <h2 id="catalog-title">项目目录</h2>
+            <button type="button" aria-label="关闭目录" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+          </div>
+          <div class="catalog-list"></div>
+        </dialog>
       </main>
 
       <footer class="site-footer">
@@ -430,6 +397,6 @@
       </footer>
     </div>
     <script src="../assets/main.js?v=20261212c"></script>
-    <script src="../assets/projects.js"></script>
+    <script src="../assets/projects.js?v=20261212e"></script>
   </body>
 </html>

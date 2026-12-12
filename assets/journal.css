@@ -129,10 +129,27 @@ button:active, .hero-actions a:active { transform:scale(.96) }
   background: linear-gradient(180deg,#010204 48px,transparent 110px,transparent 68%,#090a0d 100%),
     linear-gradient(90deg,#010204 calc(50% - 880px),transparent calc(50% - 810px),transparent calc(50% + 810px),#010204 calc(50% + 880px));
 }
-.classic-earth .planet-frame, .classic-earth .planet-stage::after { display:none }
-.classic-earth .planet-stage::before {
-  background: linear-gradient(90deg,#00091bd9,transparent 82%), linear-gradient(transparent 65%,#090a0d),url("orbit.png") center / cover;
+.earth-frame, .classic-earth .planet-frame { display:none }
+/* Earth occupies the lower 449 pixels of the 1672 × 941 sky. */
+.classic-earth .earth-frame {
+  display:block; position:absolute; aspect-ratio:1672/941;
+  width:max(100%,calc(var(--height) * 1672 / 941));
+  left:min(0px,calc((100% - var(--height) * 1672 / 941) / 2));
+  top:min(0px,calc((var(--height) - 100vw * 941 / 1672) / 2));
 }
+.classic-earth .planet-stage::before { background:#010204 url("orbit.png") center / cover }
+.classic-earth .planet-stage::after {
+  background:linear-gradient(90deg,#00091bd9,transparent 82%),linear-gradient(transparent 65%,#090a0d);
+}
+.earth-surface, .earth-control { position:absolute; left:0; bottom:0; width:100%; height:calc(449 / 941 * 100%) }
+.earth-surface { z-index:-1; opacity:0; transition:opacity .6s ease }
+.earth-surface.is-ready { opacity:1 }
+.earth-control {
+  z-index:1; pointer-events:auto; cursor:grab; user-select:none; touch-action:pan-y pinch-zoom;
+  clip-path:ellipse(143% 530% at 48% 530%);
+}
+.earth-control:active { transform:none; cursor:grabbing }
+.earth-control:focus-visible { background:linear-gradient(transparent 5%,#9acdff24 40%,transparent 70%) }
 
 .intro-hero { min-height:var(--height); position:relative; display:flex; align-items:center; padding-top:56px; color:#f6f6f8 }
 .hero-content { width:50%; z-index:2 }
@@ -464,7 +481,9 @@ kbd, .command-searchbar button {
   .site-header button svg { width:18px; height:18px }
   .planet-frame { width:auto; height:320px; left:calc(50% - 150px - 160px * 1961 / 802); top:42px }
   .planet-stage::after { background:linear-gradient(180deg,#020308aa,transparent 24%,transparent 42%,#090a0d 59%) }
-  .classic-earth .planet-stage::before { background:linear-gradient(transparent 25%,#090a0d 60%),url("orbit.png") center top/auto 420px no-repeat,#010204 }
+  .classic-earth .earth-frame { top:0; left:calc(50% - 210px * 1672 / 941); height:420px; width:auto }
+  .classic-earth .planet-stage::before { background:#010204 url("orbit.png") center top/auto 420px no-repeat }
+  .classic-earth .planet-stage::after { background:linear-gradient(transparent 25%,#090a0d 59%) }
   .intro-hero { align-items:end; padding:0 0 34px }
   .hero-content { width:100%; text-align:center }
   .hero-content .eyebrow { justify-content:center; font-size:10px; gap:10px }
