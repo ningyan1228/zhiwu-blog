@@ -42,6 +42,15 @@
         "y":  66
     },
     {
+        "id":  "toolhub",
+        "name":  "ToolHub",
+        "kind":  "工具导航",
+        "tone":  "violet",
+        "url":  "https://toolhub.zwgjsx1019.workers.dev/",
+        "description":  "发现好工具，按主题浏览精选 AI 工具、实用网站和学习教程。",
+        "lastUpdated":  "2026-12-15"
+    },
+    {
         "id":  "study-resource",
         "name":  "学习资料库",
         "kind":  "资料星",
