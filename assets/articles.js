@@ -209,20 +209,28 @@ async function renderArticleDetail() {
     return;
   }
 
+  function showMessage(title, message) {
+    document.title = `${title} | 止鹜个人博客`;
+    document.querySelector("#article-title").textContent = title;
+    document.querySelector("#article-category").textContent = "文章";
+    articleContent.textContent = message;
+  }
+
   if (!articleSlug) {
-    articleContent.innerHTML = "<p>请从文章列表进入具体文章。</p>";
-    return;
+    return showMessage("未选择文章", "请从文章列表进入具体文章。");
   }
 
   try {
     const articles = getPublicArticles(await loadArticleData());
     const article = articles.find((item) => item.slug === articleSlug);
-    const markdownResponse = await fetch(`../posts/${articleSlug}.md`, { cache: "no-store" });
-
-    if (!article || !markdownResponse.ok) {
-      throw new Error("文章不存在或 Markdown 文件缺失");
+    if (!article) {
+      return showMessage("找不到这篇文章", "文章已下架或链接有误。你可以返回文章列表，查看其他文章。");
     }
 
+    const markdownResponse = await fetch(`../posts/${articleSlug}.md`, { cache: "no-store" });
+    if (!markdownResponse.ok) {
+      throw new Error("文章内容加载失败");
+    }
     const markdown = await markdownResponse.text();
     const parser = window.marked?.parse ? window.marked.parse.bind(window.marked) : renderFallbackMarkdown;
 
@@ -235,8 +243,8 @@ async function renderArticleDetail() {
       article.pinned ? "置顶文章" : "",
     ].filter(Boolean).join(" · ");
     articleContent.innerHTML = `${article.coverImage ? `<img class="article-detail-cover" src="${escapeHtml(article.coverImage)}" alt="" loading="lazy" />` : ""}${parser(markdown)}`;
-  } catch (error) {
-    articleContent.innerHTML = `<p>${escapeHtml(error.message)}</p>`;
+  } catch {
+    showMessage("文章暂时无法加载", "请稍后刷新页面重试。");
   }
 }
 
